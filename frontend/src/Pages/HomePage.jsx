@@ -9,7 +9,8 @@ import NotesNotFound from "../components/NotesNotFound";
 
 
 const HomePage = () => {
-  const [isRateLimited, setIsRateLimited] = useState(true);
+  const [isRateLimited, setIsRateLimited] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [notes, setNotes] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -18,7 +19,6 @@ const HomePage = () => {
       try {
         const res = await api.get("/notes");
         setNotes(res.data);
-        setIsRateLimited(false);
       } catch (error) {
         if (error.response?.status === 429) {
           setIsRateLimited(true);
@@ -26,6 +26,8 @@ const HomePage = () => {
         }
 
         console.log("Error fetching notes", error);
+        setLoadFailed(true);
+        toast.error("Failed to load notes");
       } finally {
         setLoading(false);
       }
@@ -44,7 +46,13 @@ const HomePage = () => {
         {loading && <div className="text-center text-primary py-10">Loading notes...</div>}
 
 
-        {notes.length === 0 && !isRateLimited && <NotesNotFound />}
+        {loadFailed && (
+          <div className="text-center text-error py-10">
+            Could not load your notes. Please refresh and try again.
+          </div>
+        )}
+
+        {!loading && !loadFailed && notes.length === 0 && !isRateLimited && <NotesNotFound />}
 
         {notes.length > 0 && !isRateLimited && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

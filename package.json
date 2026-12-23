@@ -9,14 +9,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Aboiro/Proj.git"
+    "url": "git+https://github.com/aboiro-stack/Note-App-MERN.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/Aboiro/Proj/issues"
+    "url": "https://github.com/aboiro-stack/Note-App-MERN/issues"
   },
-  "homepage": "https://github.com/Aboiro/Proj#readme"
+  "homepage": "https://github.com/aboiro-stack/Note-App-MERN#readme"
 }
