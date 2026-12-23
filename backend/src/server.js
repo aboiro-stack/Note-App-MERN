@@ -5,7 +5,7 @@ import path from "path"
 
 import notesRoutes from "./notesRoutes.js";
 import { connectDB } from "./config/db.js";
-import rateLimiter from "./middelware/rateLimiter.js";
+import rateLimiter from "./middleware/rateLimiter.js";
 
 dotenv.config();
 
